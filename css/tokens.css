@@ -1,0 +1,147 @@
+/* ThesisLink Design Tokens (DLSAU Brand Green #005a36, Host Grotesk + JetBrains Mono) */
+
+:root {
+  /* Core Palette */
+  --p-bg: #f5f7f5;
+  --p-surface: #e9eeea;
+  --p-surface-hover: #dfe6e1;
+  --p-card: #ffffff;
+  --p-ink: #111c16;
+  --p-ink-soft: #26352c;
+  --p-muted: #4b5c53;
+  --p-line: rgba(17, 28, 22, 0.12);
+  --p-line-strong: rgba(17, 28, 22, 0.24);
+
+  /* Committed DLSAU Brand Rail & Action */
+  --p-accent: #005a36;
+  --p-accent-hover: #00472b;
+  --p-accent-active: #003821;
+  --p-accent-soft: #e2f1e9;
+  --p-accent-border: rgba(0, 90, 54, 0.28);
+  --p-accent-ink: #f5f7f5;
+  --p-rail-muted: #b8d8c8;
+  --p-rail-line: rgba(245, 247, 245, 0.16);
+  --p-rail-hover: rgba(245, 247, 245, 0.1);
+  --p-rail-active: rgba(245, 247, 245, 0.18);
+
+  /* Inverse / Dark Surfaces */
+  --p-inv-bg: #111c16;
+  --p-inv-surface: #1e2923;
+  --p-inv-ink: #f5f7f5;
+  --p-inv-muted: #a2aea7;
+
+  /* Semantic States (High Contrast >= 4.5:1) */
+  --st-ok: #0c633e;
+  --st-ok-bg: #e3f3eb;
+  --st-ok-line: #a7d7be;
+
+  --st-warn: #7c4700;
+  --st-warn-bg: #fdf2da;
+  --st-warn-line: #e4b55c;
+
+  --st-err: #a32018;
+  --st-err-bg: #fcebe9;
+  --st-err-line: #e59c95;
+
+  --st-info: #0c546e;
+  --st-info-bg: #e5f3f7;
+  --st-info-line: #9bcadb;
+
+  /* Typography */
+  --font-display: "Host Grotesk", system-ui, -apple-system, sans-serif;
+  --font-text: "Host Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Fixed Operate Rem Scale (1.15-1.2 steps) */
+  --text-xs: 0.75rem;      /* 12px - table meta / mono codes */
+  --text-sm: 0.875rem;     /* 14px - labels, controls, compact rows */
+  --text-base: 0.9375rem;  /* 15px - workspace body */
+  --text-md: 1rem;         /* 16px - comfortable reading & inputs (prevents iOS zoom) */
+  --text-lg: 1.1875rem;    /* 19px - card & section titles */
+  --text-xl: 1.4375rem;    /* 23px - workspace page h1 */
+
+  /* Spacing Scale (4px grid) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Radii (One disciplined family) */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  /* Layout Dimensions */
+  --rail-w: 264px;
+  --topbar-h: 64px;
+
+  /* Motion (Operate: fast, state-driven) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 210ms;
+
+  /* Subtle elevation only for floating drawers & dialogs */
+  --shadow-float: 0 12px 32px -8px rgba(17, 28, 22, 0.18), 0 2px 6px rgba(17, 28, 22, 0.06);
+}
+
+/* Browser surface theming */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  font-family: var(--font-text);
+  background: var(--p-bg);
+  color: var(--p-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+
+input, textarea, select {
+  caret-color: var(--p-accent);
+  font-family: inherit;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 28, 22, 0.24) transparent;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

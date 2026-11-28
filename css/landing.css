@@ -1,0 +1,278 @@
+/* Landing Page Visual Styles (main/index.html) */
+
+/* ---------- HERO TRIPTYCH COLLAGE PIECES ---------- */
+.ly-collage {
+  container-type: inline-size;
+}
+
+.ly-collage .ly-piece {
+  border: 1px solid rgba(17, 28, 22, 0.14);
+  box-shadow: 0 1px 2px rgba(17, 28, 22, 0.08), 0 20px 44px -22px rgba(17, 28, 22, 0.3);
+}
+
+.ly-collage .tl-slip {
+  background: #ffffff;
+  color: #111c16;
+  padding: 4.5cqw 4.8cqw;
+  display: grid;
+  align-content: start;
+  gap: 2cqw;
+  font: 400 max(13px, 2cqw)/1.35 "Host Grotesk", system-ui, sans-serif;
+}
+
+.tl-slip__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 max(13px, 1.8cqw)/1.2 "JetBrains Mono", monospace;
+  color: #4b5c53;
+}
+
+.tl-slip__head em {
+  font-style: normal;
+  color: #005a36;
+}
+
+.tl-slip__title {
+  margin: 0;
+  font: 500 max(16px, 4.2cqw)/1.1 "Host Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: #111c16;
+}
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4cqw 2cqw;
+  padding-top: 1.8cqw;
+  border-top: 1px solid rgba(17, 28, 22, 0.12);
+}
+
+.tl-row b {
+  font-weight: 500;
+}
+
+.tl-row span {
+  font: 500 max(13px, 1.8cqw)/1.2 "JetBrains Mono", monospace;
+  color: #4b5c53;
+}
+
+.tl-row small {
+  grid-column: 1 / -1;
+  color: #4b5c53;
+  font-size: max(13px, 1.75cqw);
+}
+
+.tl-row.is-hi span {
+  background: #e2f1e9;
+  color: #005a36;
+  padding: 0.2cqw 1.2cqw;
+  border-radius: 99px;
+}
+
+.ly-collage .tl-alert {
+  background: #fdf2da;
+  color: #7c4700;
+  border-color: #e4b55c;
+  padding: 3.4cqw 3.8cqw;
+  display: grid;
+  gap: 1.5cqw;
+  font: 400 max(13px, 1.9cqw)/1.3 "Host Grotesk", system-ui, sans-serif;
+}
+
+.tl-tag {
+  font: 500 max(13px, 1.75cqw)/1.2 "JetBrains Mono", monospace;
+  color: #7c4700;
+}
+
+.tl-alert strong {
+  font: 500 max(15px, 3cqw)/1.15 "Host Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.tl-alert p {
+  margin: 0;
+  font-size: max(13px, 1.8cqw);
+}
+
+.tl-bar {
+  height: 1.1cqw;
+  min-height: 5px;
+  border-radius: 99px;
+  background: rgba(124, 71, 0, 0.16);
+  overflow: hidden;
+}
+
+.tl-bar i {
+  display: block;
+  height: 100%;
+  background: #8a4f00;
+}
+
+.ly-collage .tl-dark {
+  background: #005a36;
+  color: #f5f7f5;
+  border-color: rgba(245, 247, 245, 0.16);
+  padding: 4.5cqw 5cqw 10cqw;
+  display: grid;
+  align-content: space-between;
+  gap: 2.2cqw;
+  font: 400 max(13px, 2cqw)/1.3 "Host Grotesk", system-ui, sans-serif;
+}
+
+.tl-dark__meta {
+  font: 500 max(13px, 1.8cqw)/1.2 "JetBrains Mono", monospace;
+  color: #b8d8c8;
+}
+
+.tl-dark strong {
+  font: 500 max(17px, 4.4cqw)/1.08 "Host Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.tl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4cqw;
+  padding-right: 9cqw; /* keep bottom-right corner clear for pause disc */
+}
+
+.tl-pills span {
+  padding: 0.6cqw 1.8cqw;
+  border-radius: 99px;
+  background: rgba(245, 247, 245, 0.16);
+  font: 500 max(13px, 1.75cqw)/1.2 "JetBrains Mono", monospace;
+}
+
+@media (max-width: 639px) {
+  .tl-slip .tl-row:nth-of-type(n+3),
+  .tl-slip .tl-row small {
+    display: none;
+  }
+}
+
+/* ---------- APP-FRAME (SECTIONS-LIBRARY RECIPE) ---------- */
+.app.ui {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  margin-top: var(--s-7);
+  background: var(--u-bg);
+  border: 1px solid var(--u-border);
+  border-radius: var(--u-r);
+  box-shadow: var(--u-shadow);
+}
+
+.app > .app__pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app > .app__pane + .app__pane {
+  border-left: 1px solid var(--u-line);
+}
+
+.app > .app__pane > .ui-panel,
+.app > .app__pane > .ui-doc {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.app > .app__pane::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 64px;
+  background: linear-gradient(transparent, var(--u-bg));
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .app > .app__pane--list {
+    max-height: 252px;
+  }
+  .app > .app__pane--list::after {
+    display: none;
+  }
+  .app .ui-win__side {
+    display: none;
+  }
+  .app .ui-win__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app > .app__pane + .app__pane {
+    border-left: 0;
+    border-top: 1px solid var(--u-line);
+  }
+}
+
+@media (max-width: 639px) {
+  .app.ui {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .app > .app__pane--list {
+    display: none;
+  }
+  .app > .app__pane + .app__pane {
+    border-top: 0;
+  }
+}
+
+/* ---------- WORKFLOW, FAQ & FEATURE CARD PANEL HEIGHTS ---------- */
+.workflow-visual-panel {
+  --p-h: 456px;
+}
+
+.faq-visual-panel {
+  --p-h: 430px;
+}
+
+#matching .panel {
+  --p-h: 316px;
+}
+
+@media (max-width: 639px) {
+  .workflow-visual-panel {
+    --p-h: 196px;
+  }
+  .faq-visual-panel {
+    --p-h: 184px;
+  }
+  #workflow .rows li:nth-of-type(n+4),
+  #faq .faq__item:nth-of-type(n+4) {
+    display: none;
+  }
+  #matching .panel {
+    --p-h: 148px;
+  }
+  #matching .ui-chat__day {
+    display: none;
+  }
+  #matching .stage {
+    --fade-h: 36px;
+  }
+}
+
+/* Tablet rhythm adjustments for upright 768x1024 and 820x1180 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #workflow,
+  #faq {
+    --h: 2;
+  }
+  #matching .panel {
+    --p-h: 240px;
+  }
+}

@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ThesisLink Workspace — DLSAU Thesis Archive &amp; Partner Ledger</title>
+  <meta name="description" content="Search DLSAU completed theses, adopt faculty-approved proposals, match with Thesis 1 partners, and complete dual-adviser sign-offs.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#005a36">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="is-guest">
+  <a class="skip-link" href="#workspace-main">Skip to workspace content</a>
+
+  <div class="rail-backdrop" id="rail-backdrop" hidden></div>
+
+  <div class="shell">
+    <!-- COMMITTED DLSAU LASALLIAN GREEN NAVIGATION RAIL -->
+    <aside class="rail" id="app-rail" aria-label="Primary navigation">
+      <div class="rail__head">
+        <a class="rail__brand" href="index.html" title="Back to ThesisLink overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4.5" width="18" height="3.2" rx="1" fill="currentColor"/>
+              <rect x="3" y="10.4" width="18" height="3.2" rx="1" fill="currentColor" fill-opacity="0.78"/>
+              <rect x="3" y="16.3" width="12.5" height="3.2" rx="1" fill="currentColor" fill-opacity="0.56"/>
+            </svg>
+          </span>
+          <span class="rail__brand-text">
+            <strong>ThesisLink</strong>
+            <span class="rail__sub">DLSAU LRC &amp; Thesis 1</span>
+          </span>
+        </a>
+        <button type="button" class="rail__close" id="rail-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="rail__nav" aria-label="Workspace sections">
+        <div class="rail__group">
+          <button type="button" class="rail__link is-active" data-tab="feed" aria-current="page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>
+            <span>Thesis Repository</span>
+          </button>
+          <button type="button" class="rail__link" data-tab="suggestions">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+            <span>Title Suggestions</span>
+            <span class="rail__lock" data-guest-lock aria-hidden="true">Lock</span>
+          </button>
+          <button type="button" class="rail__link" data-tab="collab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35"/><path d="M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg>
+            <span>Collab Feed</span>
+            <span class="rail__lock" data-guest-lock aria-hidden="true">Lock</span>
+          </button>
+          <button type="button" class="rail__link" data-tab="post-collab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            <span>Post Proposal</span>
+            <span class="rail__lock" data-guest-lock aria-hidden="true">Lock</span>
+          </button>
+          <button type="button" class="rail__link" data-tab="my-workspace">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+            <span>My Workspace</span>
+            <span class="rail__lock" data-guest-lock aria-hidden="true">Lock</span>
+          </button>
+          <button type="button" class="rail__link" data-tab="saved">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+            <span>Saved Records</span>
+            <span class="rail__count mono" id="rail-saved-count" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="rail__group rail__group--faculty" id="rail-faculty-group" hidden>
+          <button type="button" class="rail__link" data-tab="adviser">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/><path d="M9.2 12.2l1.9 1.9 3.8-4.1"/></svg>
+            <span>Adviser Inbox</span>
+            <span class="rail__count mono" id="rail-adviser-count" hidden>0</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="rail__footer">
+        <div class="rail__account">
+          <div class="rail__avatar mono" id="rail-avatar" aria-hidden="true">GR</div>
+          <div class="rail__meta">
+            <strong id="profile-display-name">Guest Researcher</strong>
+            <span id="profile-display-course">Read-only archive access</span>
+          </div>
+        </div>
+        <div class="rail__auth-actions">
+          <button type="button" class="btn btn--rail-primary" id="rail-signin-btn">Sign in with DLSAU</button>
+          <button type="button" class="btn btn--rail-ghost" id="rail-logout-btn" hidden>Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN OPERATE CANVAS -->
+    <div class="stage-col">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn topbar__menu" id="rail-open-btn" aria-label="Open navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="topbar__heading">
+            <h1 id="page-title">Thesis Repository</h1>
+            <p id="page-subtitle">Search completed DLSAU studies, check LRC shelf records, and open digitized PDFs.</p>
+          </div>
+        </div>
+
+        <div class="topbar__actions">
+          <button type="button" class="btn btn--secondary" id="drawer-toggle-btn" aria-label="Open notifications and partnership messages" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/></svg>
+            <span>Inbox &amp; Chat</span>
+            <span class="pill-count mono" id="notif-badge" hidden>0</span>
+          </button>
+          <button type="button" class="btn btn--primary" id="topbar-primary-btn">Sign in with DLSAU</button>
+        </div>
+      </header>
+
+      <!-- SIGNATURE MOVE: THESIS 1 WAYPOINT PUNCH-TRACK -->
+      <section class="waypoint-bar" id="waypoint-bar" aria-label="Thesis 1 progress" hidden></section>
+
+      <!-- ACCESS / VERIFICATION STATUS STRIP -->
+      <div class="status-strip-slot" id="status-banner" role="status" aria-live="polite"></div>
+
+      <main class="workspace" id="workspace-main" tabindex="-1">
+        <!-- VIEW 1: THESIS REPOSITORY (HOME FEED) -->
+        <section id="view-feed" class="view is-active" aria-label="Thesis Repository">
+          <div class="filter-bar">
+            <div class="search-field">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <label for="home-search" class="sr-only">Search thesis titles, keywords, authors, or abstracts</label>
+              <input type="search" id="home-search" placeholder="Search titles, keywords, authors (e.g. IoT, mental health, RFID, agriculture)...">
+            </div>
+            <div class="filter-controls">
+              <select id="home-college" class="select-ctrl" aria-label="Filter by college">
+                <option value="ALL">All Colleges</option>
+                <option value="CAST">CAST</option>
+                <option value="CBMA">CBMA</option>
+                <option value="CVMAS">CVMAS</option>
+                <option value="COED">COED</option>
+              </select>
+              <select id="home-year" class="select-ctrl" aria-label="Filter by year">
+                <option value="ALL">All Years</option>
+              </select>
+              <select id="home-digital" class="select-ctrl" aria-label="Filter by copy availability">
+                <option value="ALL">All Copies</option>
+                <option value="DIGITAL">Digital PDF</option>
+                <option value="PHYSICAL">LRC Physical Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-bar">
+            <div>
+              <h2 id="home-banner-title">Theses of the Year</h2>
+              <p id="home-banner-sub">Recognized completed DLSAU studies across all four colleges.</p>
+            </div>
+            <span class="mono section-bar__count" id="home-result-count"></span>
+          </div>
+
+          <div class="ledger-list" id="home-thesis-grid"></div>
+        </section>
+
+        <!-- VIEW 2: TITLE SUGGESTIONS & ADOPT A PROPOSAL -->
+        <section id="view-suggestions" class="view" aria-label="Title Suggestions" hidden>
+          <div class="filter-bar">
+            <div class="search-field">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <label for="sug-search-input" class="sr-only">Search unimplemented proposals</label>
+              <input type="search" id="sug-search-input" placeholder="Filter proposals by topic or keyword (e.g. health, inventory, sensor, math)...">
+            </div>
+            <div class="filter-controls">
+              <select id="sug-status-filter" class="select-ctrl" aria-label="Filter by proposal status">
+                <option value="ALL">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Reserved">Reserved (Waitlist open)</option>
+                <option value="Ongoing. Topic Taken">Topic Taken</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="inline-note" id="sug-formula-note">
+            Match score weights <strong class="mono">60%</strong> program compatibility + <strong class="mono">40%</strong> keyword overlap. Verified Thesis 1 students can reserve available proposals or join an ordered waitlist.
+          </div>
+
+          <div class="ledger-list" id="suggestion-list"></div>
+        </section>
+
+        <!-- VIEW 3: INTERDISCIPLINARY COLLABORATION FEED -->
+        <section id="view-collab" class="view" aria-label="Collaboration Feed" hidden>
+          <div class="filter-bar">
+            <div class="search-field">
+              <label for="user-interests" class="sr-only">Your research interests</label>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+              <input type="text" id="user-interests" placeholder="Comma-separated research interests (e.g. app, students, mental health, iot)">
+            </div>
+            <button type="button" class="btn btn--secondary" id="save-interests-btn">Save interests</button>
+          </div>
+
+          <div id="collab-banner"></div>
+          <div class="ledger-list" id="collab-feed-container"></div>
+          <p class="muted-foot mono" id="collab-hidden-note"></p>
+        </section>
+
+        <!-- VIEW 4: POST COLLABORATION PROPOSAL -->
+        <section id="view-post-collab" class="view" aria-label="Post Collaboration Proposal" hidden>
+          <div id="post-collab-gate"></div>
+          <div class="form-panel">
+            <h2>Publish a Thesis 1 collaboration listing</h2>
+            <p class="form-panel__lead">Before publishing, ThesisLink checks your title against completed LRC theses, faculty proposals, and open posts at a <span class="mono">40%</span> Jaccard similarity threshold.</p>
+
+            <form id="collab-post-form" novalidate>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="post-title">Proposed thesis title</label>
+                  <input type="text" id="post-title" required minlength="10" aria-describedby="post-title-err" placeholder="e.g. Mobile-Based Mental Health Monitoring System for College Students">
+                  <span class="field-error" id="post-title-err"></span>
+                </div>
+
+                <div class="field">
+                  <label for="post-area">Research area / keywords</label>
+                  <input type="text" id="post-area" required aria-describedby="post-area-err" placeholder="e.g. Mental Health, Mobile App, Counseling">
+                  <span class="field-error" id="post-area-err"></span>
+                </div>
+
+                <div class="field">
+                  <label for="post-prog">Your program</label>
+                  <input type="text" id="post-prog" readonly>
+                </div>
+
+                <div class="field field--full">
+                  <label for="post-partner">Preferred partner program</label>
+                  <select id="post-partner" class="select-ctrl"></select>
+                </div>
+
+                <div class="field field--full">
+                  <label for="post-desc">Project scope &amp; what your partner will own</label>
+                  <textarea id="post-desc" rows="4" required minlength="20" aria-describedby="post-desc-err" placeholder="Outline your domain contribution and the technical or research role needed from your partner..."></textarea>
+                  <span class="field-error" id="post-desc-err"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary" id="publish-post-btn">Screen similarity &amp; publish</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 5: MY WORKSPACE (PARTNERSHIP, POSTS, REQUESTS, RESERVATIONS) -->
+        <section id="view-my-workspace" class="view" aria-label="My Workspace" hidden>
+          <div id="my-partnership-panel"></div>
+
+          <div class="workspace-sections">
+            <div class="workspace-block">
+              <div class="section-bar">
+                <h2>Adopted proposals &amp; waitlists</h2>
+                <span class="mono section-bar__count" id="my-resv-count"></span>
+              </div>
+              <div class="ledger-list" id="my-reservations-container"></div>
+            </div>
+
+            <div class="workspace-block">
+              <div class="section-bar">
+                <h2>My collaboration posts</h2>
+                <span class="mono section-bar__count" id="my-posts-count"></span>
+              </div>
+              <div class="ledger-list" id="my-posts-container"></div>
+            </div>
+
+            <div class="workspace-block">
+              <div class="section-bar">
+                <h2>Requests I sent</h2>
+                <span class="mono section-bar__count" id="my-reqs-count"></span>
+              </div>
+              <div class="ledger-list" id="my-reqs-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SAVED RECORDS -->
+        <section id="view-saved" class="view" aria-label="Saved Records" hidden>
+          <div class="section-bar">
+            <h2>Bookmarked theses, proposals &amp; collab posts</h2>
+            <span class="mono section-bar__count" id="saved-count-label"></span>
+          </div>
+          <div class="ledger-list" id="saved-records-list"></div>
+        </section>
+
+        <!-- VIEW 7: ADVISER & ADMIN INBOX -->
+        <section id="view-adviser" class="view" aria-label="Adviser and Admin Inbox" hidden>
+          <div class="subtabs" role="tablist" aria-label="Adviser Inbox queues">
+            <button type="button" class="subtab is-active" role="tab" aria-selected="true" data-adv-tab="verify">Account Verification <span class="mono" id="adv-cnt-verify">0</span></button>
+            <button type="button" class="subtab" role="tab" aria-selected="false" data-adv-tab="approvals">Dual-Adviser Approvals <span class="mono" id="adv-cnt-approvals">0</span></button>
+            <button type="button" class="subtab" role="tab" aria-selected="false" data-adv-tab="flags">Flagged Content <span class="mono" id="adv-cnt-flags">0</span></button>
+            <button type="button" class="subtab" role="tab" aria-selected="false" data-adv-tab="upload">Upload LRC Thesis &amp; PDF</button>
+          </div>
+
+          <div class="adv-panel is-active" id="adv-panel-verify" role="tabpanel">
+            <div class="ledger-list" id="adviser-verify-list"></div>
+          </div>
+
+          <div class="adv-panel" id="adv-panel-approvals" role="tabpanel" hidden>
+            <div class="workspace-sections">
+              <div class="workspace-block">
+                <h3>Locked Thesis 1 Partnerships (Dual-Adviser Sign-off)</h3>
+                <div class="ledger-list" id="adviser-partnerships-list"></div>
+              </div>
+              <div class="workspace-block">
+                <h3>Reserved Proposals Awaiting Approval</h3>
+                <div class="ledger-list" id="adviser-reservations-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="adv-panel" id="adv-panel-flags" role="tabpanel" hidden>
+            <div class="ledger-list" id="adviser-flags-list"></div>
+          </div>
+
+          <div class="adv-panel" id="adv-panel-upload" role="tabpanel" hidden>
+            <div class="form-panel">
+              <h2>Add completed thesis to DLSAU repository</h2>
+              <p class="form-panel__lead">Uploads digitized PDFs directly to the protected <span class="mono">thesis-pdfs</span> Supabase Storage bucket.</p>
+              <form id="thesis-upload-form" novalidate>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label for="up-title">Thesis title</label>
+                    <input type="text" id="up-title" required aria-describedby="up-title-err">
+                    <span class="field-error" id="up-title-err"></span>
+                  </div>
+                  <div class="field">
+                    <label for="up-authors">Authors</label>
+                    <input type="text" id="up-authors" required placeholder="e.g. Dela Cruz, J. & Group" aria-describedby="up-authors-err">
+                    <span class="field-error" id="up-authors-err"></span>
+                  </div>
+                  <div class="field">
+                    <label for="up-program">Program</label>
+                    <select id="up-program" class="select-ctrl"></select>
+                  </div>
+                  <div class="field">
+                    <label for="up-year">Year</label>
+                    <input type="number" id="up-year" min="2000" max="2030" value="2026" required>
+                  </div>
+                  <div class="field">
+                    <label for="up-shelf">LRC shelf location</label>
+                    <input type="text" id="up-shelf" placeholder="e.g. DLSAU LRC Shelf A-14">
+                  </div>
+                  <div class="field field--full">
+                    <label for="up-keywords">Keywords</label>
+                    <input type="text" id="up-keywords" placeholder="space-separated search terms">
+                  </div>
+                  <div class="field field--full">
+                    <label for="up-abstract">Abstract</label>
+                    <textarea id="up-abstract" rows="3" required aria-describedby="up-abstract-err"></textarea>
+                    <span class="field-error" id="up-abstract-err"></span>
+                  </div>
+                  <div class="field field--full">
+                    <label for="up-pdf">Digitized PDF file (optional)</label>
+                    <input type="file" id="up-pdf" accept="application/pdf">
+                  </div>
+                  <div class="field field--full">
+                    <label class="checkbox-row"><input type="checkbox" id="up-featured"> Feature in "Theses of the Year"</label>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn--primary" id="up-submit-btn">Save thesis record</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER NOTIFICATIONS & REALTIME CHAT DRAWER -->
+  <aside class="drawer" id="chat-drawer" aria-label="Notifications and partnership chat" hidden>
+    <div class="drawer__head">
+      <div class="drawer__tabs" role="tablist">
+        <button type="button" class="drawer__tab is-active" id="drawer-tab-notif" role="tab" aria-selected="true">Notifications</button>
+        <button type="button" class="drawer__tab" id="drawer-tab-msg" role="tab" aria-selected="false">Partner Chat</button>
+      </div>
+      <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close inbox drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer__body is-active" id="drawer-body-notif" role="tabpanel">
+      <div class="drawer__subhead">
+        <strong>Incoming requests &amp; updates</strong>
+        <button type="button" class="text-btn" id="mark-notifs-read-btn">Mark all read</button>
+      </div>
+      <div id="notif-list" class="notif-stack"></div>
+    </div>
+
+    <div class="drawer__body" id="drawer-body-msg" role="tabpanel" hidden>
+      <div class="chat-thread" id="chat-box" aria-live="polite"></div>
+      <form class="chat-composer" id="chat-form">
+        <label for="chat-input" class="sr-only">Write a message to your thesis partner</label>
+        <input type="text" id="chat-input" placeholder="Coordinate ideas with your locked partner..." maxlength="1000" disabled>
+        <button type="submit" class="btn btn--primary" id="chat-send-btn" disabled>Send</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- NATIVE DIALOG: AUTHENTICATION (SIGN IN / SIGN UP) -->
+  <dialog class="dlg" id="auth-dialog" aria-labelledby="auth-dlg-title">
+    <div class="dlg__head">
+      <div>
+        <h2 id="auth-dlg-title">Sign in to ThesisLink</h2>
+        <p class="dlg__sub">Verified De La Salle Araneta University accounts only (<span class="mono">@dlsau.edu.ph</span>).</p>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="auth-dialog" aria-label="Close authentication dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="dlg__tabs" role="tablist">
+      <button type="button" class="subtab is-active" id="auth-tab-login" role="tab" aria-selected="true">Sign in</button>
+      <button type="button" class="subtab" id="auth-tab-signup" role="tab" aria-selected="false">Create DLSAU account</button>
+    </div>
+
+    <form id="login-form" class="dlg__body" novalidate>
+      <div class="field">
+        <label for="login-email">DLSAU email address</label>
+        <input type="email" id="login-email" autocomplete="email" placeholder="name@dlsau.edu.ph" required aria-describedby="login-email-err">
+        <span class="field-error" id="login-email-err"></span>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" autocomplete="current-password" placeholder="Enter your password" required aria-describedby="login-pass-err">
+        <span class="field-error" id="login-pass-err"></span>
+      </div>
+      <p class="form-error" id="auth-error" role="alert"></p>
+      <div class="dlg__foot">
+        <button type="button" class="btn btn--secondary" data-close-dialog="auth-dialog">Browse as Guest</button>
+        <button type="submit" class="btn btn--primary" id="login-submit-btn">Sign in</button>
+      </div>
+    </form>
+
+    <form id="signup-form" class="dlg__body" hidden novalidate>
+      <div class="form-grid">
+        <div class="field field--full">
+          <label for="su-name">Full name</label>
+          <input type="text" id="su-name" autocomplete="name" required aria-describedby="su-name-err">
+          <span class="field-error" id="su-name-err"></span>
+        </div>
+        <div class="field field--full">
+          <label for="su-email">DLSAU email address</label>
+          <input type="email" id="su-email" autocomplete="email" placeholder="name@dlsau.edu.ph" required aria-describedby="su-email-err">
+          <span class="field-error" id="su-email-err"></span>
+        </div>
+        <div class="field">
+          <label for="su-role">Account type</label>
+          <select id="su-role" class="select-ctrl">
+            <option value="student">Student</option>
+            <option value="faculty">Faculty / Adviser</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="su-prog">Program / Department</label>
+          <select id="su-prog" class="select-ctrl"></select>
+        </div>
+        <div class="field" id="su-stage-wrap">
+          <label for="su-stage">Thesis stage</label>
+          <select id="su-stage" class="select-ctrl">
+            <option value="Thesis 1">Thesis 1</option>
+            <option value="Thesis 2">Thesis 2</option>
+          </select>
+        </div>
+        <div class="field" id="su-status-wrap">
+          <label for="su-status">Collaboration status</label>
+          <select id="su-status" class="select-ctrl">
+            <option value="Looking for Partner">Looking for Partner</option>
+            <option value="Confirmed Partner">Confirmed Partner</option>
+            <option value="Solo Researcher">Solo Researcher</option>
+          </select>
+        </div>
+        <div class="field field--full" id="su-partner-wrap" hidden>
+          <label for="su-partner">Confirmed partner's DLSAU email or name</label>
+          <input type="text" id="su-partner" aria-describedby="su-partner-err">
+          <span class="field-error" id="su-partner-err"></span>
+        </div>
+        <div class="field field--full" id="su-adviser-wrap">
+          <label for="su-adviser">Thesis adviser name</label>
+          <input type="text" id="su-adviser" placeholder="e.g. Dr. Maria Santos" aria-describedby="su-adviser-err">
+          <span class="field-error" id="su-adviser-err"></span>
+        </div>
+        <div class="field field--full">
+          <label for="su-pass">Password (8+ characters)</label>
+          <input type="password" id="su-pass" autocomplete="new-password" minlength="8" required aria-describedby="su-pass-err">
+          <span class="field-error" id="su-pass-err"></span>
+        </div>
+        <div class="field field--full">
+          <label class="checkbox-row">
+            <input type="checkbox" id="su-consent" required>
+            <span>I agree to the DLSAU ThesisLink Data Privacy Notice.</span>
+          </label>
+        </div>
+      </div>
+      <p class="form-error" id="signup-error" role="alert"></p>
+      <div class="dlg__foot">
+        <button type="button" class="btn btn--secondary" data-close-dialog="auth-dialog">Cancel</button>
+        <button type="submit" class="btn btn--primary" id="signup-submit-btn">Create account</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE DIALOG: EXPANDED THESIS PREVIEW & PDF VIEWER -->
+  <dialog class="dlg dlg--wide" id="preview-dialog" aria-labelledby="prev-title">
+    <div class="dlg__head">
+      <div>
+        <h2 id="prev-title">Thesis preview</h2>
+        <p class="dlg__sub mono" id="prev-meta"></p>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="preview-dialog" aria-label="Close thesis preview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg__body">
+      <div class="preview-block">
+        <h3>Abstract</h3>
+        <p id="prev-desc"></p>
+      </div>
+      <div class="preview-keywords" id="prev-keywords"></div>
+      <div class="notice-strip" id="pdf-availability-box"></div>
+      <div class="pdf-viewer-shell" id="pdf-viewer-shell" hidden>
+        <div class="pdf-viewer-bar">
+          <span class="mono" id="pdf-viewer-label">Digitized PDF Preview</span>
+          <a class="text-btn" id="pdf-open-tab-link" target="_blank" rel="noopener">Open in new tab</a>
+        </div>
+        <iframe id="pdf-viewer-frame" title="Digitized thesis PDF document"></iframe>
+      </div>
+    </div>
+    <div class="dlg__foot">
+      <button type="button" class="btn btn--ghost" id="flag-thesis-btn" hidden>Flag record</button>
+      <button type="button" class="btn btn--secondary" id="save-btn-modal">Save record</button>
+      <button type="button" class="btn btn--primary" id="pdf-btn-modal" hidden>Open digitized PDF</button>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG: SIMILAR TOPIC ALERT (>= 40% JACCARD) -->
+  <dialog class="dlg dlg--wide" id="similar-dialog" aria-labelledby="similar-title">
+    <div class="dlg__head dlg__head--warn">
+      <div>
+        <h2 id="similar-title">Similar topic alert</h2>
+        <p class="dlg__sub">Your proposed title overlaps by <span class="mono">40%</span> or more with existing DLSAU records.</p>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="similar-dialog" aria-label="Close similar topic alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg__body">
+      <p class="dlg__intro">Review the overlapping studies below and consult your adviser before proceeding so your scope stays distinct.</p>
+      <div id="similar-list" class="similar-stack"></div>
+    </div>
+    <div class="dlg__foot">
+      <button type="button" class="btn btn--secondary" data-close-dialog="similar-dialog">Edit proposal title</button>
+      <button type="button" class="btn btn--primary" id="proceed-publish-btn">Publish anyway</button>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG: IRREVERSIBLE PARTNERSHIP LOCK -->
+  <dialog class="dlg" id="lock-dialog" aria-labelledby="lock-title">
+    <div class="dlg__head dlg__head--warn">
+      <div>
+        <h2 id="lock-title">Confirm irreversible partnership lock</h2>
+        <p class="dlg__sub">Partnerships cannot be swapped once locked for this term.</p>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="lock-dialog" aria-label="Close lock confirmation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg__body">
+      <p id="lock-text"></p>
+      <ul class="consequence-list">
+        <li>All competing pending requests for both students will be cancelled automatically.</li>
+        <li>Your other open collaboration posts will close immediately.</li>
+        <li>Real-time partnership chat unlocks and the pair enters Dual-Adviser Review.</li>
+      </ul>
+    </div>
+    <div class="dlg__foot">
+      <button type="button" class="btn btn--secondary" data-close-dialog="lock-dialog">Cancel</button>
+      <button type="button" class="btn btn--primary" id="confirm-lock-btn">Lock partnership</button>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG: FLAG CONTENT -->
+  <dialog class="dlg" id="flag-dialog" aria-labelledby="flag-title">
+    <div class="dlg__head">
+      <div>
+        <h2 id="flag-title">Flag record for adviser review</h2>
+        <p class="dlg__sub" id="flag-target-label"></p>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog="flag-dialog" aria-label="Close flag dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <form id="flag-form" class="dlg__body" novalidate>
+      <div class="field">
+        <label for="flag-reason">Reason</label>
+        <select id="flag-reason" class="select-ctrl">
+          <option value="Duplicate or already-taken thesis topic">Duplicate or already-taken thesis topic</option>
+          <option value="Inaccurate program or metadata">Inaccurate program or metadata</option>
+          <option value="Spam or non-academic content">Spam or non-academic content</option>
+          <option value="Broken or wrong PDF / shelf record">Broken or wrong PDF / shelf record</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="flag-details">Additional notes for faculty (optional)</label>
+        <textarea id="flag-details" rows="3" placeholder="Provide specific context or citation details..."></textarea>
+      </div>
+      <div class="dlg__foot">
+        <button type="button" class="btn btn--secondary" data-close-dialog="flag-dialog">Cancel</button>
+        <button type="submit" class="btn btn--primary" id="flag-submit-btn">Submit flag</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
